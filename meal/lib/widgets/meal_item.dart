@@ -18,11 +18,35 @@ class MealItem extends StatelessWidget {
           children: [
             FadeInImage(placeholder:MemoryImage(kTransparentImage),
             image: NetworkImage(meal.imageUrl), 
-            fit: BoxFit.cover, 
-            width: double.infinity,
-            height: double.infinity,),
+            ),
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                color: Colors.black54,
+                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 44),
+                child: Column(
+                  children: [
+                    Text(meal.title, 
+                    maxLines: 2, 
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                    overflow: TextOverflow.ellipsis, //if the text is too long, it will be truncated with an ellipsis (...)
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    ),
+                    const SizedBox(height: 12,),
+                    Row(children: [],
+                    ),
+                  ],
+                ),
+               ),
+              ),
           ],
-        ) // Stack allows us to place the title on top of the image
+        ) 
       ),
     );
 }
