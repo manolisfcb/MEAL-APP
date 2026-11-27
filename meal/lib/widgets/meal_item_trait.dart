@@ -13,7 +13,10 @@ class MealItemTrait extends StatelessWidget {
       children: [
         Icon(icon, color: Colors.white,),
         const SizedBox(width: 6,),
-        Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Colors.white),)
+        Text(
+          label,
+           style: const TextStyle(color: Colors.white)
+           ,)
       ],
     );
   }
