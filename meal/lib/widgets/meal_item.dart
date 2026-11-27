@@ -3,7 +3,9 @@ import 'package:meal/models/meal.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 class MealItem extends StatelessWidget {
-  const MealItem({super.key, required this.meal});
+  const MealItem({
+    super.key,
+    required this.meal});
 
   final Meal meal;
 
@@ -12,12 +14,19 @@ class MealItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      margin: const EdgeInsets.all(8),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      clipBehavior: Clip.hardEdge,
+      elevation: 3,
       child: InkWell(
         onTap: () {},
         child: Stack(
           children: [
             FadeInImage(placeholder:MemoryImage(kTransparentImage),
             image: NetworkImage(meal.imageUrl), 
+            fit: BoxFit.cover,
+            height: 200,
+            width: double.infinity,
             ),
             Positioned(
               bottom: 0,
@@ -39,7 +48,10 @@ class MealItem extends StatelessWidget {
                     ),
                     ),
                     const SizedBox(height: 12,),
-                    Row(children: [],
+                    Row(children: [
+                        
+
+                    ],
                     ),
                   ],
                 ),
